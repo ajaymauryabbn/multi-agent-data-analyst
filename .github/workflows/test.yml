@@ -1,0 +1,54 @@
+name: Tests
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    name: pytest (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Seed database
+        run: python data/seed_database.py
+
+      - name: Run tests (unit + integration-free)
+        env:
+          # Unit tests use mocked LLMs — no real key needed.
+          OPENAI_API_KEY: "sk-test-placeholder"
+        run: |
+          pytest tests/ -v \
+            --cov=src/mada \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            -m "not integration" \
+            --tb=short
+
+      - name: Upload coverage report
+        uses: codecov/codecov-action@v4
+        if: always()
+        with:
+          files: coverage.xml
+          fail_ci_if_error: false

@@ -1,0 +1,82 @@
+[
+    {
+        "id": "hybrid_001",
+        "question": "What are the top 3 products by revenue and what do customer reviews say about them?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["order_items", "products", "orders"],
+        "expected_doc_source": "product_reviews.md",
+        "notes": "SQL needed for actual revenue ranking; doc agent provides qualitative review insights for those products"
+    },
+    {
+        "id": "hybrid_002",
+        "question": "Which product category had the most returns and what is our return policy for it?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["orders", "order_items", "products"],
+        "expected_doc_source": "return_policy.md",
+        "notes": "SQL for return rate by category; doc for policy details of that category"
+    },
+    {
+        "id": "hybrid_003",
+        "question": "What city had the highest late delivery complaints and how does our shipping timeline compare for that city?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["orders"],
+        "expected_doc_source": "shipping_guidelines.md",
+        "notes": "SQL for order/delivery data; doc for promised delivery timelines for that city type"
+    },
+    {
+        "id": "hybrid_004",
+        "question": "How much revenue did Electronics generate in Q3 and what are the key customer sentiments for electronics products?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["order_items", "products", "orders"],
+        "expected_doc_source": "product_reviews.md",
+        "notes": "SQL for Q3 Electronics revenue; doc for qualitative product review summaries"
+    },
+    {
+        "id": "hybrid_005",
+        "question": "Who are the top 5 customers by spending and what payment methods do they prefer — and how does COD fit into refund policy?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["customers", "orders"],
+        "expected_doc_source": "return_policy.md",
+        "notes": "SQL for customer spending and payment method; doc for COD refund policy implications"
+    },
+    {
+        "id": "hybrid_006",
+        "question": "What is the Q3 2024 revenue according to the database, and does it match what the quarterly report says?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["orders"],
+        "expected_doc_source": "quarterly_report_q3.md",
+        "notes": "Classic cross-validation — SQL computes actual DB value, doc agent retrieves stated figure from report"
+    },
+    {
+        "id": "hybrid_007",
+        "question": "Which products have the lowest average review ratings and what are the complaint patterns around those product types?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["reviews", "products"],
+        "expected_doc_source": "customer_complaints_summary.md",
+        "notes": "SQL for lowest-rated products; doc for complaint analysis by category"
+    },
+    {
+        "id": "hybrid_008",
+        "question": "How many orders came from Tier-2 cities in 2024, and what is the typical delivery timeline and complaint rate for those cities?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["orders"],
+        "expected_doc_source": "shipping_guidelines.md",
+        "notes": "SQL for order counts from Tier-2 cities; doc for delivery timelines; complaint doc also relevant"
+    },
+    {
+        "id": "hybrid_009",
+        "question": "What is the average order value for completed orders and how does the business report explain the trend?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["orders"],
+        "expected_doc_source": "quarterly_report_q3.md",
+        "notes": "SQL for actual average order value; doc for business context and trend explanation"
+    },
+    {
+        "id": "hybrid_010",
+        "question": "Which category has the highest cancellation rate and what does company policy say about cancelled order refunds?",
+        "expected_agents": ["sql_agent", "doc_agent"],
+        "expected_sql_tables": ["orders", "order_items", "products"],
+        "expected_doc_source": "return_policy.md",
+        "notes": "SQL for cancellation rate by category; doc for cancellation and refund policy details"
+    }
+]

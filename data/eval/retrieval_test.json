@@ -1,0 +1,92 @@
+[
+    {
+        "id": "doc_001",
+        "question": "What is the return policy for electronics?",
+        "expected_source": "return_policy.md",
+        "expected_keywords": ["30-day", "original packaging", "accessories", "Electronics"]
+    },
+    {
+        "id": "doc_002",
+        "question": "How long does delivery take to Tier-2 cities?",
+        "expected_source": "shipping_guidelines.md",
+        "expected_keywords": ["4-5 business days", "Tier-2", "Chandigarh", "Kochi"]
+    },
+    {
+        "id": "doc_003",
+        "question": "What are the top customer complaints in 2024?",
+        "expected_source": "customer_complaints_summary.md",
+        "expected_keywords": ["Late Delivery", "Product Quality Mismatch", "Refund Delays", "35%"]
+    },
+    {
+        "id": "doc_004",
+        "question": "What was the total revenue in Q3 2024 according to the business report?",
+        "expected_source": "quarterly_report_q3.md",
+        "expected_keywords": ["2.31 Cr", "Q3", "revenue", "Electronics"]
+    },
+    {
+        "id": "doc_005",
+        "question": "What do customers say about smartwatch battery life?",
+        "expected_source": "product_reviews.md",
+        "expected_keywords": ["battery life", "2 days", "5 days", "Smartwatch"]
+    },
+    {
+        "id": "doc_006",
+        "question": "Can I return clothing items that have been washed?",
+        "expected_source": "return_policy.md",
+        "expected_keywords": ["unworn", "unwashed", "tags", "Clothing"]
+    },
+    {
+        "id": "doc_007",
+        "question": "Is free shipping available? What is the minimum order value?",
+        "expected_source": "shipping_guidelines.md",
+        "expected_keywords": ["₹499", "FREE", "Standard Delivery", "free shipping"]
+    },
+    {
+        "id": "doc_008",
+        "question": "Why are refunds delayed for COD orders?",
+        "expected_source": "customer_complaints_summary.md",
+        "expected_keywords": ["COD", "9.2 days", "bank transfer", "refund"]
+    },
+    {
+        "id": "doc_009",
+        "question": "Which city contributed the most revenue in Q3?",
+        "expected_source": "quarterly_report_q3.md",
+        "expected_keywords": ["Mumbai", "₹42.1L", "revenue", "city"]
+    },
+    {
+        "id": "doc_010",
+        "question": "What are the common complaints about laptop deliveries?",
+        "expected_source": "product_reviews.md",
+        "expected_keywords": ["shipping damage", "8%", "laptop", "cracked"]
+    },
+    {
+        "id": "doc_011",
+        "question": "How does same-day delivery work?",
+        "expected_source": "shipping_guidelines.md",
+        "expected_keywords": ["same-day", "12:00 PM", "₹99", "Mumbai", "Delhi"]
+    },
+    {
+        "id": "doc_012",
+        "question": "What happens if my delivery attempt fails?",
+        "expected_source": "shipping_guidelines.md",
+        "expected_keywords": ["3 delivery attempts", "5 days", "re-delivery", "facility"]
+    },
+    {
+        "id": "doc_013",
+        "question": "How long does a refund take for UPI payments?",
+        "expected_source": "return_policy.md",
+        "expected_keywords": ["UPI", "3-5 business days", "refund", "payment"]
+    },
+    {
+        "id": "doc_014",
+        "question": "What improvements are recommended for customer complaints?",
+        "expected_source": "customer_complaints_summary.md",
+        "expected_keywords": ["logistics SLA", "QC expansion", "proactive", "recommendations"]
+    },
+    {
+        "id": "doc_015",
+        "question": "What are the highest rated product categories based on customer reviews?",
+        "expected_source": "product_reviews.md",
+        "expected_keywords": ["Books", "4.4", "average rating", "category"]
+    }
+]
