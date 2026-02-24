@@ -7,8 +7,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from src.mada.agents.router import RouterOutput, _extract_json, _format_chat_history, classify_intent
-
+from src.mada.agents.router import (
+    RouterOutput,
+    _extract_json,
+    _format_chat_history,
+    classify_intent,
+)
 
 # ── Unit: _extract_json ───────────────────────────────────────────────────────
 
@@ -19,12 +23,18 @@ class TestExtractJson:
         assert result["intent"] == "sql_only"
 
     def test_fenced_json(self):
-        raw = '```json\n{"intent": "doc_only", "reasoning": "policy", "sql_needed": false, "doc_needed": true}\n```'
+        raw = (
+            '```json\n{"intent": "doc_only", "reasoning": "policy",'
+            ' "sql_needed": false, "doc_needed": true}\n```'
+        )
         result = _extract_json(raw)
         assert result["intent"] == "doc_only"
 
     def test_embedded_json(self):
-        raw = 'Here is the classification: {"intent": "hybrid", "reasoning": "both", "sql_needed": true, "doc_needed": true} done.'
+        raw = (
+            'Here is the classification: {"intent": "hybrid",'
+            ' "reasoning": "both", "sql_needed": true, "doc_needed": true} done.'
+        )
         result = _extract_json(raw)
         assert result["intent"] == "hybrid"
 

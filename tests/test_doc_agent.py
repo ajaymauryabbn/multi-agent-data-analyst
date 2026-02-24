@@ -2,15 +2,10 @@
 
 from __future__ import annotations
 
-import tempfile
-from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
-import pytest
-
-from src.mada.agents.doc_agent import DocAgentResult, _unique_sources, run_doc_agent
+from src.mada.agents.doc_agent import _unique_sources, run_doc_agent
 from src.mada.tools.retriever_tool import format_with_citations
-
 
 # ── Unit: format_with_citations ───────────────────────────────────────────────
 
@@ -121,7 +116,9 @@ class TestRunDocAgent:
         assert "No relevant" in result.doc_result
 
     def test_citation_format_in_output(self):
-        chunks = [_make_chunk("Electronics complaint rate is 25%.", "customer_complaints_summary.md")]
+        chunks = [
+            _make_chunk("Electronics complaint rate is 25%.", "customer_complaints_summary.md")
+        ]
         with _mock_ingested(), _mock_retriever(chunks), _mock_reranker(chunks):
             result = run_doc_agent("What are the top complaints?")
         assert "[From: customer_complaints_summary.md" in result.doc_result
@@ -135,7 +132,8 @@ class TestRunDocAgent:
         reranked = [chunks[1], chunks[0]]  # reversed order after rerank
 
         with _mock_ingested(), _mock_retriever(chunks), \
-             patch("src.mada.agents.doc_agent.rerank_results", return_value=reranked) as mock_rerank:
+             patch("src.mada.agents.doc_agent.rerank_results",
+                   return_value=reranked) as mock_rerank:
             result = run_doc_agent("Any query", rerank=True)
         mock_rerank.assert_called_once()
         assert result.retrieved_chunks[0]["source"] == "b.md"  # reranked first
@@ -143,7 +141,8 @@ class TestRunDocAgent:
     def test_retrieval_error_handled_gracefully(self):
         """When retrieval raises, result has error set and does not crash."""
         with _mock_ingested(), \
-             patch("src.mada.agents.doc_agent.retrieve_documents", side_effect=RuntimeError("DB down")):
+             patch("src.mada.agents.doc_agent.retrieve_documents",
+                   side_effect=RuntimeError("DB down")):
             result = run_doc_agent("Any query")
         assert result.error != ""
         assert result.chunk_count == 0

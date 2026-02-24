@@ -4,10 +4,7 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, patch
 
-import pytest
-
 from src.mada.agents.synthesizer import SynthesizerResult, _collect_sources, run_synthesizer
-
 
 # ── Unit: _collect_sources ────────────────────────────────────────────────────
 
@@ -21,7 +18,9 @@ class TestCollectSources:
         assert "[From Database]" not in sources
 
     def test_doc_sources_added(self):
-        sources = _collect_sources(None, "some doc text", ["return_policy.md", "shipping_guidelines.md"])
+        sources = _collect_sources(
+            None, "some doc text", ["return_policy.md", "shipping_guidelines.md"]
+        )
         assert "[From: return_policy.md]" in sources
         assert "[From: shipping_guidelines.md]" in sources
 
@@ -49,7 +48,10 @@ def _make_synth_mock(answer: str) -> MagicMock:
 
 class TestRunSynthesizer:
     def test_merges_sql_and_doc_results(self):
-        answer = "Revenue is ₹50,000 [From Database]. Return policy is 30 days [From: return_policy.md]."
+        answer = (
+            "Revenue is ₹50,000 [From Database]."
+            " Return policy is 30 days [From: return_policy.md]."
+        )
         with patch("src.mada.agents.synthesizer.ChatOpenAI", _make_synth_mock(answer)):
             result = run_synthesizer(
                 query="Revenue and return policy?",

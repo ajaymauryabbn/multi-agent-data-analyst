@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import src.mada.agents.sql_agent as _sql_agent_module
 from unittest.mock import MagicMock, patch
 
 import pytest
 
-from src.mada.agents.sql_agent import SQLAgentResult, run_sql_agent
-from src.mada.tools.validators import validate_sql, strip_sql
+import src.mada.agents.sql_agent as _sql_agent_module
+from src.mada.agents.sql_agent import run_sql_agent
+from src.mada.tools.validators import strip_sql, validate_sql
 
 # Minimal schema string injected into every SQL agent test so we never
 # actually call get_schema_string() (which requires a real populated DB).
@@ -26,7 +26,8 @@ order_id | customer_id | status | total_amount
 | 1 | 1 | completed | 4999.0 |
 
 Table: order_items
-Columns: item_id (INTEGER, PK) | order_id (INTEGER) | product_id (INTEGER) | quantity (INTEGER) | unit_price (REAL) | discount_percent (REAL)
+Columns: item_id (INTEGER, PK) | order_id (INTEGER) | product_id (INTEGER)
+  | quantity (INTEGER) | unit_price (REAL) | discount_percent (REAL)
 Sample rows (3):
 item_id | order_id | product_id | quantity | unit_price | discount_percent
 | 1 | 1 | 1 | 1 | 4999.0 | 0 |
@@ -79,7 +80,9 @@ class TestValidateSql:
         assert ok is False
 
     def test_rejects_insert(self):
-        ok, err = validate_sql("INSERT INTO customers VALUES (999,'Test','t@t.com','X','Y','2024-01-01','new')")
+        ok, err = validate_sql(
+            "INSERT INTO customers VALUES (999,'Test','t@t.com','X','Y','2024-01-01','new')"
+        )
         assert ok is False
 
     def test_rejects_multiple_statements(self):
@@ -126,7 +129,8 @@ class TestRunSqlAgent:
         assert result.row_count >= 1
 
     def test_dangerous_sql_rejected(self, test_db):
-        with patch("src.mada.agents.sql_agent.ChatOpenAI", _make_sql_llm_mock("DROP TABLE orders")), \
+        with patch("src.mada.agents.sql_agent.ChatOpenAI",
+                   _make_sql_llm_mock("DROP TABLE orders")), \
              patch("src.mada.agents.sql_agent._get_schema", return_value=_FAKE_SCHEMA), \
              patch("src.mada.agents.sql_agent.get_engine", return_value=test_db):
             result = run_sql_agent("Delete all orders")

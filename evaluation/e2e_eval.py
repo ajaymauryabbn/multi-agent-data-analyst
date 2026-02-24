@@ -86,10 +86,22 @@ class E2EEvalReport:
             "END-TO-END EVALUATION REPORT",
             "=" * 60,
             f"Total questions     : {self.total}",
-            f"Routing accuracy    : {self.routing_accuracy:.1%}  ({self.routing_correct}/{self.total})",
-            f"Agent coverage      : {self.agent_coverage_rate:.1%}  ({self.full_agent_coverage}/{self.total})",
-            f"Non-empty answers   : {self.answer_non_empty_rate:.1%}  ({self.non_empty_answers}/{self.total})",
-            f"Source coverage     : {self.source_coverage_rate:.1%}  ({self.source_hits}/{self.total})",
+            (
+                f"Routing accuracy    : {self.routing_accuracy:.1%}"
+                f"  ({self.routing_correct}/{self.total})"
+            ),
+            (
+                f"Agent coverage      : {self.agent_coverage_rate:.1%}"
+                f"  ({self.full_agent_coverage}/{self.total})"
+            ),
+            (
+                f"Non-empty answers   : {self.answer_non_empty_rate:.1%}"
+                f"  ({self.non_empty_answers}/{self.total})"
+            ),
+            (
+                f"Source coverage     : {self.source_coverage_rate:.1%}"
+                f"  ({self.source_hits}/{self.total})"
+            ),
             f"Avg latency         : {self.avg_latency_ms:.0f} ms",
             "=" * 60,
         ]
@@ -177,7 +189,11 @@ def run_e2e_evaluation(
         routing_ok = _routing_correct(intent, expected_agents)
         coverage_ok = all(a in agents_ran for a in expected_agents)
         answer_ok = bool(answer.strip())
-        source_ok = any(expected_doc_source in src for src in sources) if expected_doc_source else True
+        source_ok = (
+            any(expected_doc_source in src for src in sources)
+            if expected_doc_source
+            else True
+        )
 
         test_result = E2ETestResult(
             id=qid,

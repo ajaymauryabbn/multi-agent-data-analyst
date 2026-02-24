@@ -167,7 +167,11 @@ def run_retrieval_evaluation(
         found_kw = [kw for kw in expected_keywords if kw.lower() in full_text.lower()]
         kw_hit_rate = len(found_kw) / len(expected_keywords) if expected_keywords else 1.0
 
-        top_score = agent_result.retrieved_chunks[0].get("score", 0.0) if agent_result.retrieved_chunks else 0.0
+        top_score = (
+            agent_result.retrieved_chunks[0].get("score", 0.0)
+            if agent_result.retrieved_chunks
+            else 0.0
+        )
 
         test_result = RetrievalTestResult(
             id=qid,
