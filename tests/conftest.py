@@ -19,7 +19,6 @@ Design principles
 from __future__ import annotations
 
 import json
-import os
 import tempfile
 from typing import Generator
 from unittest.mock import MagicMock, patch
@@ -86,12 +85,16 @@ CREATE TABLE IF NOT EXISTS customer_reviews (
 """
 
 _SEED_SQL = """
-INSERT INTO customers VALUES (1,'Rahul Sharma','rahul@test.com','Mumbai','MH','2024-01-10','premium');
+INSERT INTO customers VALUES
+(1,'Rahul Sharma','rahul@test.com','Mumbai','MH','2024-01-10','premium');
 INSERT INTO customers VALUES (2,'Priya Patel','priya@test.com','Delhi','DL','2024-02-15','regular');
 
-INSERT INTO products VALUES (1,'Wireless Headphones Pro','Electronics','Audio',4999.0,2000.0,'SoundMax',50,4.2,'2024-01-01');
-INSERT INTO products VALUES (2,'Cotton T-Shirt','Clothing','Tops',499.0,150.0,'FashionHub',200,3.8,'2024-01-01');
-INSERT INTO products VALUES (3,'Yoga Mat','Sports','Fitness',999.0,400.0,'FitLife',100,4.5,'2024-01-01');
+INSERT INTO products VALUES
+(1,'Wireless Headphones Pro','Electronics','Audio',4999.0,2000.0,'SoundMax',50,4.2,'2024-01-01');
+INSERT INTO products VALUES
+(2,'Cotton T-Shirt','Clothing','Tops',499.0,150.0,'FashionHub',200,3.8,'2024-01-01');
+INSERT INTO products VALUES
+(3,'Yoga Mat','Sports','Fitness',999.0,400.0,'FitLife',100,4.5,'2024-01-01');
 
 INSERT INTO orders VALUES (1,1,'2024-08-15','completed',5998.0,0,'Mumbai','MH','UPI');
 INSERT INTO orders VALUES (2,2,'2024-08-20','completed',499.0,0,'Delhi','DL','credit_card');

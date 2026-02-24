@@ -88,7 +88,10 @@ class SQLEvalReport:
             f"Total questions  : {self.total}",
             f"Execution accuracy: {self.execution_accuracy:.1%}  ({self.executed}/{self.total})",
             f"Exact match rate : {self.exact_match_rate:.1%}  ({self.exact_matches}/{self.total})",
-            f"Partial match    : {self.partial_match_rate:.1%}  ({self.partial_matches}/{self.total})",
+            (
+                f"Partial match    : {self.partial_match_rate:.1%}"
+                f"  ({self.partial_matches}/{self.total})"
+            ),
             f"Avg attempts     : {self.avg_attempts:.2f}",
             f"Avg latency      : {self.avg_latency_ms:.0f} ms",
             "",

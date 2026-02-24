@@ -4,7 +4,7 @@ import re
 
 import sqlparse
 from sqlparse.sql import Statement
-from sqlparse.tokens import Keyword, DDL, DML
+from sqlparse.tokens import DDL, DML, Keyword
 
 # Keywords that must never appear in user-supplied SQL.
 DANGEROUS_KEYWORDS: frozenset[str] = frozenset({

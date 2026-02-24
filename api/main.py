@@ -53,8 +53,9 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     # 2. Verify database connection.
     try:
-        from src.mada.tools.sql_tool import get_engine
         from sqlalchemy import text
+
+        from src.mada.tools.sql_tool import get_engine
         engine = get_engine()
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))

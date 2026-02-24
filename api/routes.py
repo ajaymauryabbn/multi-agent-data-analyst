@@ -136,8 +136,9 @@ async def trace_endpoint(session_id: str) -> TraceResponse:
 @router.get("/schema", response_model=SchemaResponse, summary="Database schema")
 async def schema_endpoint() -> SchemaResponse:
     """Return the e-commerce database schema as a human-readable string."""
-    from src.mada.tools.sql_tool import get_engine, get_schema_string
     from sqlalchemy import inspect as sa_inspect
+
+    from src.mada.tools.sql_tool import get_engine, get_schema_string
 
     try:
         engine = get_engine()

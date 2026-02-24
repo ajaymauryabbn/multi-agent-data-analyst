@@ -2,15 +2,10 @@
 
 from __future__ import annotations
 
-import json
-from unittest.mock import MagicMock, patch
-
-import pytest
+from unittest.mock import patch
 
 from src.mada.graph.builder import build_graph, run_query
-from src.mada.graph.state import GraphState
 from src.mada.memory.conversation import ConversationManager
-
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -185,7 +180,6 @@ class TestHybridPath:
 class TestErrorHandler:
     def test_error_handler_triggered_on_fatal_error(self):
         """When state['error'] is set after router, error_handler node runs."""
-        from src.mada.agents.router import RouterOutput
 
         def bad_classify(query, chat_history=None):
             raise RuntimeError("Router totally crashed")

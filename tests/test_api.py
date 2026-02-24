@@ -10,7 +10,6 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
 @asynccontextmanager
@@ -140,7 +139,8 @@ class TestSchemaEndpoint:
         mock_insp = MagicMock()
         mock_insp.get_table_names.return_value = ["customers", "orders", "products"]
         with patch("src.mada.tools.sql_tool.get_engine", return_value=MagicMock()), \
-             patch("src.mada.tools.sql_tool.get_schema_string", return_value="Table: customers\n..."), \
+             patch("src.mada.tools.sql_tool.get_schema_string",
+                   return_value="Table: customers\n..."), \
              patch("sqlalchemy.inspect", return_value=mock_insp):
             assert client.get("/api/schema").status_code == 200
 
