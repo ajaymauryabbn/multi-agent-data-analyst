@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from langchain_openai import ChatOpenAI
 
 from src.mada.config import settings
+from src.mada.utils.llm import get_llm
 from src.mada.utils.prompts import SYNTHESIZER_PROMPT
 
 logger = logging.getLogger(__name__)
@@ -40,11 +41,7 @@ class SynthesizerResult:
 # ── LLM factory ───────────────────────────────────────────────────────────────
 
 def _get_llm() -> ChatOpenAI:
-    return ChatOpenAI(
-        model=settings.default_model,
-        temperature=0.0,
-        api_key=settings.openai_api_key or None,
-    )
+    return get_llm()
 
 
 # ── Source attribution helper ─────────────────────────────────────────────────

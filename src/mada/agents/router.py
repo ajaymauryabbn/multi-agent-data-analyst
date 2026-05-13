@@ -17,6 +17,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from src.mada.config import settings
+from src.mada.utils.llm import get_llm
 from src.mada.utils.prompts import ROUTER_PROMPT
 
 logger = logging.getLogger(__name__)
@@ -49,11 +50,7 @@ class RouterOutput(BaseModel):
 # ── LLM factory ───────────────────────────────────────────────────────────────
 
 def _get_llm() -> ChatOpenAI:
-    return ChatOpenAI(
-        model=settings.default_model,
-        temperature=0.0,
-        api_key=settings.openai_api_key or None,  # None lets the SDK read OPENAI_API_KEY env var
-    )
+    return get_llm()
 
 
 # ── Chat history serialisation ────────────────────────────────────────────────
