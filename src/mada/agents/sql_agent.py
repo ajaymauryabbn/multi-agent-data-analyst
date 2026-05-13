@@ -20,6 +20,7 @@ from langchain_core.messages import BaseMessage
 from langchain_openai import ChatOpenAI
 
 from src.mada.config import settings
+from src.mada.utils.llm import get_llm
 from src.mada.tools.sql_tool import get_engine, get_schema_string, run_sql
 from src.mada.tools.validators import strip_sql, validate_sql
 from src.mada.utils.prompts import SQL_GENERATION_PROMPT, SQL_RETRY_PROMPT
@@ -45,11 +46,7 @@ class SQLAgentResult:
 # ── LLM factory ───────────────────────────────────────────────────────────────
 
 def _get_llm() -> ChatOpenAI:
-    return ChatOpenAI(
-        model=settings.default_model,
-        temperature=0.0,
-        api_key=settings.openai_api_key or None,
-    )
+    return get_llm()
 
 
 # ── Schema (lazily cached per process) ───────────────────────────────────────

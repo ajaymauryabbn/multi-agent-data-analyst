@@ -69,7 +69,7 @@ def _init_state() -> None:
         # meta holds intent, sql, sql_result, doc_result, sources, trace
         st.session_state.messages = []
     if "model" not in st.session_state:
-        st.session_state.model = "gpt-4o-mini"
+        st.session_state.model = "deepseek-chat"
     if "temperature" not in st.session_state:
         st.session_state.temperature = 0.0
 
@@ -83,14 +83,20 @@ with st.sidebar:
     st.title("⚙️ Settings")
     st.divider()
 
+    _MODEL_OPTIONS = [
+        "deepseek-chat",       # DeepSeek-V3 — SOTA, very cheap
+        "deepseek-reasoner",   # DeepSeek-R1 — best for complex reasoning
+        "gpt-4o-mini",
+        "gpt-4o",
+        "gpt-3.5-turbo",
+    ]
     st.subheader("LLM")
+    _current = st.session_state.model if st.session_state.model in _MODEL_OPTIONS else "deepseek-chat"
     st.session_state.model = st.selectbox(
         "Model",
-        options=["gpt-4o-mini", "gpt-4o", "gpt-3.5-turbo"],
-        index=["gpt-4o-mini", "gpt-4o", "gpt-3.5-turbo"].index(
-            st.session_state.model
-        ),
-        help="Which OpenAI model to use for all agents.",
+        options=_MODEL_OPTIONS,
+        index=_MODEL_OPTIONS.index(_current),
+        help="DeepSeek models are OpenAI-compatible and require DEEPSEEK_API_KEY. OpenAI models require OPENAI_API_KEY.",
     )
     st.session_state.temperature = st.slider(
         "Temperature",
